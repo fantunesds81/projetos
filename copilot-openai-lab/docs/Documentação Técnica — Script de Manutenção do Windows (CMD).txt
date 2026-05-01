@@ -1,0 +1,201 @@
+## 📘 Documentação Técnica — Script de Manutenção do Windows (CMD)
+
+### 🎯 Objetivo
+
+Este documento descreve o funcionamento de um script `.bat` que automatiza tarefas de **reparo, limpeza e otimização do Windows**, utilizando comandos nativos do sistema.
+O foco é **corrigir erros comuns, recuperar desempenho e melhorar a estabilidade**, sem necessidade de formatação.
+
+---
+
+## 🧩 Visão Geral do Script
+
+O script executa uma sequência de comandos do **Prompt de Comando** para:
+
+* Reparar arquivos corrompidos
+* Limpar resíduos do sistema
+* Corrigir problemas de rede
+* Otimizar o disco
+* Preparar o sistema para melhor desempenho
+
+---
+
+## ⚙️ Pré-requisitos
+
+Antes de executar o script:
+
+* ✅ Sistema operacional: **Windows 10** ou **Windows 11**
+* ✅ Permissões de **Administrador**
+* ✅ Conexão com a internet (necessária para o DISM)
+* ⚠️ Fechar programas abertos (recomendado)
+
+---
+
+## 🚀 Execução
+
+1. Salvar o arquivo como: `manutencao_windows.bat`
+2. Clicar com o botão direito
+3. Selecionar: **Executar como administrador**
+
+---
+
+## 🔍 Fluxo de Execução do Script
+
+### 1. 🛠️ Reparo da imagem do sistema
+
+```bash
+DISM /Online /Cleanup-Image /RestoreHealth
+```
+
+**Descrição:**
+Utiliza o DISM para reparar a imagem do Windows.
+
+**Impacto:**
+Corrige falhas profundas que causam erros persistentes.
+
+---
+
+### 2. 🔎 Verificação de integridade
+
+```bash
+sfc /scannow
+```
+
+**Descrição:**
+Verifica e corrige arquivos corrompidos do sistema.
+
+**Impacto:**
+Reduz travamentos, bugs e comportamentos inesperados.
+
+---
+
+### 3. 🧹 Limpeza de componentes antigos
+
+```bash
+DISM /Online /Cleanup-Image /StartComponentCleanup
+```
+
+**Descrição:**
+Remove versões antigas de atualizações do sistema.
+
+**Impacto:**
+Libera espaço e melhora a eficiência do sistema.
+
+---
+
+### 4. 🗑️ Limpeza de arquivos temporários
+
+```bash
+del /q /f /s %temp%\*
+del /q /f /s C:\Windows\Temp\*
+```
+
+**Descrição:**
+Remove arquivos temporários do usuário e do sistema.
+
+**Impacto:**
+Reduz uso desnecessário de disco e melhora desempenho.
+
+---
+
+### 5. 🌐 Limpeza de cache DNS
+
+```bash
+ipconfig /flushdns
+```
+
+**Descrição:**
+Limpa o cache de resolução de nomes da rede.
+
+**Impacto:**
+Corrige problemas de navegação e acesso a sites.
+
+---
+
+### 6. 🔄 Reset de rede (Winsock)
+
+```bash
+netsh winsock reset
+```
+
+**Descrição:**
+Restaura configurações de rede ao padrão.
+
+**Impacto:**
+Resolve falhas de conexão e erros de aplicativos online.
+
+---
+
+### 7. 💽 Otimização de disco
+
+```bash
+defrag /O
+```
+
+**Descrição:**
+Otimiza automaticamente o disco (HD ou SSD).
+
+**Impacto:**
+Melhora velocidade de leitura e acesso a arquivos.
+
+---
+
+### 8. 🔁 Reinicialização do sistema
+
+```bash
+shutdown /r /t 30
+```
+
+**Descrição:**
+Reinicia o computador após 30 segundos.
+
+**Impacto:**
+Aplica corretamente todas as alterações realizadas.
+
+---
+
+## 📊 Benefícios Esperados
+
+Após a execução do script:
+
+* ⚡ Melhor desempenho geral
+* 🧠 Maior estabilidade do sistema
+* 🧹 Redução de arquivos desnecessários
+* 🌐 Correção de falhas de rede
+* 💽 Melhor uso do disco
+
+---
+
+## ⚠️ Boas Práticas e Cuidados
+
+* Execute apenas como **Administrador**
+* Não interrompa os comandos durante execução
+* Reinicie o sistema após a conclusão
+* Utilize o script **periodicamente (1x por mês)**
+* Evite uso excessivo do `chkdsk` sem necessidade
+
+---
+
+## 🧠 Observações Técnicas
+
+* O **DISM** pode demorar dependendo da conexão e do sistema
+* O **SFC** pode não corrigir tudo sem o DISM previamente executado
+* O `defrag /O` é seguro até mesmo para SSDs (usa otimização, não desfragmentação tradicional)
+
+---
+
+## 🔄 Possíveis Melhorias Futuras
+
+* 📄 Geração de logs automáticos (`.txt`)
+* 🧭 Menu interativo com opções
+* ⏱️ Modo rápido vs completo
+* 🖥️ Interface gráfica simples
+
+---
+
+## 📌 Conclusão
+
+Este script é uma solução prática e eficiente para manutenção preventiva no Windows, utilizando apenas ferramentas nativas.
+Embora não substitua uma formatação em casos críticos, ele resolve **grande parte dos problemas comuns do dia a dia**.
+
+---
+

@@ -1,0 +1,8 @@
+crie uma lista de comandos do cmd do windows com a descrição que esses comandos faz e que e pouco usado mas que faz ter um ganho de performance e que resolva os erros que o sistema apresenta.
+
+que gerou como resultado -> Seu Windows está lento ou cheio.txt
+
+crie uma imagem com esses comandos. que gerou o resultado --> cmd.png
+
+transforme isso em um scrpt.bat automático que roda tudo com 1 clique. que gerou o arquivo windows_manu.bat
+

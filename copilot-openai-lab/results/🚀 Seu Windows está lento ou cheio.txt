@@ -1,0 +1,64 @@
+🚀 Seu Windows está lento ou cheio de erros? Talvez o problema não seja o PC… e sim a manutenção.
+
+Muita gente acha que precisa formatar o computador para resolver travamentos, lentidão ou bugs estranhos. Mas a verdade é que o próprio Windows tem ferramentas poderosas — e pouco usadas — que podem recuperar desempenho e estabilidade.
+
+Aqui vai um “kit de sobrevivência” com comandos do CMD que realmente fazem diferença:
+
+🛠️ **Reparo profundo do sistema**
+
+* `DISM /Online /Cleanup-Image /RestoreHealth`
+  Corrige falhas internas do Windows que causam erros e instabilidade.
+
+* `sfc /scannow`
+  Encontra e repara arquivos corrompidos.
+
+🧹 **Limpeza avançada**
+
+* `cleanmgr /sageset:1` + `cleanmgr /sagerun:1`
+  Ativa uma limpeza mais completa que a padrão.
+
+* `del /q /f /s %temp%\*`
+  Remove arquivos temporários que só ocupam espaço e degradam o sistema.
+
+🌐 **Correção de rede (subestimado)**
+
+* `ipconfig /flushdns`
+  Resolve lentidão e falhas de acesso a sites.
+
+* `netsh winsock reset`
+  Corrige problemas de conexão e apps que não acessam a internet.
+
+💽 **Otimização de disco**
+
+* `chkdsk /f /r`
+  Detecta e corrige erros no disco.
+
+* `defrag /O`
+  Otimiza automaticamente HD ou SSD.
+
+🧠 **Diagnóstico profissional**
+
+* `perfmon /report`
+  Gera um relatório completo com gargalos do sistema (quase ninguém usa!).
+
+⚡ **Combo prático (manutenção rápida)**
+
+Execute como administrador:
+
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+cleanmgr /sagerun:1
+ipconfig /flushdns
+netsh winsock reset
+defrag /O
+
+💡 Resultado: menos erros, mais estabilidade e um sistema mais leve — sem precisar formatar.
+
+⚠️ Importante:
+Sempre execute como administrador e, em alguns casos, reinicie o computador após os comandos.
+
+—
+
+💬 Você costuma fazer manutenção no seu Windows ou só resolve quando já está travando?
+
+#Windows #Tecnologia #Performance #TI #DicasDeTI #Produtividade
